@@ -1,6 +1,0 @@
-fastapi
-uvicorn[standard]
-httpx
-ddgs==9.16.1
-python-dotenv
-pydantic
