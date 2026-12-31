@@ -991,6 +991,22 @@ async def health_check():
 # HOMEPAGE AND STATIC FILES
 # --------------------------------------------------
 
+@app.get("/egg.html")
+async def easter_egg():
+    egg_file = BASE_DIR / "egg.html"
+
+    if not egg_file.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="egg.html was not found. Put egg.html beside main.py."
+        )
+
+    return FileResponse(
+        egg_file,
+        media_type="text/html"
+    )
+
+
 @app.get("/")
 async def home():
     if not INDEX_FILE.is_file():
